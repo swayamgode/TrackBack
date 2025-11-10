@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Study Plan</title>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container-pst {
+            width: 600px;
+            background: white;
+            padding: 20px;
+            margin: 50px;
+           
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        select, input, button {
+            width: 80%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        #studyPlan {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        #studyPlan li {
+            background: #06224c;
+            color: white;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-checkbox {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <link href="style.css" rel="stylesheet">
+<body>
+
+    <nav class="navbar3">
+        <div id="google_translate_element"></div>
+        <div class="navbar-right">
+            <a href="index.html" class="btn">Home</a>
+            <a href="tp2.html" class="active">Streams</a>
+            <a href="t2.html" class="btn">Personalized</a>
+            <a href="blogs.html" class="btn">Blogs</a>
+            <a href="tp.html" class="btn">Scholarships</a>
+            <a href="chatbot.html" class="btn">Chatbot</a>
+            <a href="t2.html" class="btn">Personalized</a>
+           
+        </div>
+    </nav>
+<div class="flex">
+    <div class="container-pst">
+        <h2>📚 Personalized Study Plan</h2>
+
+        <label for="currentLevel">Select Your Current Education Level:</label>
+        <select id="currentLevel">
+            <option value="primary">Primary School (Grades 1-5)</option>
+            <option value="middle">Middle School (Grades 6-8)</option>
+            <option value="high">High School (Grades 9-12)</option>
+            <option value="undergrad">Undergraduate (Bachelor’s Degree)</option>
+            <option value="postgrad">Postgraduate (Master’s/PhD)</option>
+        </select>
+
+        <label for="fieldOfInterest">Field of Interest:</label>
+        <input type="text" id="fieldOfInterest" placeholder="E.g., Artificial Intelligence, Medicine, Finance">
+
+        <label for="yearsToStudy">Years Left Until Graduation:</label>
+        <input type="number" id="yearsToStudy" min="1" max="10" value="4">
+
+        <button onclick="generateStudyPlan()">Generate Study Plan</button>
+
+        <h3>Your Study Plan:</h3>
+        <ul id="studyPlan"></ul>
+    </div>
+</div>
+
+    <script>
+        function generateStudyPlan() {
+            let level = document.getElementById("currentLevel").value;
+            let interest = document.getElementById("fieldOfInterest").value;
+            let years = parseInt(document.getElementById("yearsToStudy").value);
+            let studyPlan = document.getElementById("studyPlan");
+            studyPlan.innerHTML = ""; // Clear previous data
+
+            if (interest.trim() === "") {
+                alert("Please enter your field of interest!");
+                return;
+            }
+
+            let roadmap = {
+                "primary": ["Basic Math & Logic", "Reading & Writing Skills", "General Science", "Creative Thinking"],
+                "middle": ["Advanced Math & Algebra", "Science & Experiments", "Literature & Public Speaking", "Computer Basics"],
+                "high": ["Advanced Science & Coding", "Engineering Basics", "Economics & Business", "Career Preparation"],
+                "undergrad": [`Core ${interest} Subjects`, "Internships & Research", "Industry Certifications", "Soft Skills"],
+                "postgrad": [`Advanced ${interest} Research`, "Industry Networking", "Leadership & Specialization", "Doctoral Studies"]
+            };
+
+            let subjects = roadmap[level] || [];
+
+            // Distribute subjects based on years remaining
+            let subjectsPerYear = Math.ceil(subjects.length / years);
+            let yearCounter = 1;
+            let tempSubjects = [];
+
+            subjects.forEach((subject, index) => {
+                tempSubjects.push(`Year ${yearCounter}: ${subject}`);
+                if ((index + 1) % subjectsPerYear === 0) {
+                    yearCounter++;
+                }
+            });
+
+            // Add topics dynamically
+            tempSubjects.forEach(subject => {
+                let li = document.createElement("li");
+                li.innerHTML = `
+                    ${subject}
+                    <div class="progress-checkbox"></div>
+                `;
+                studyPlan.appendChild(li);
+            });
+
+            // Progress tracking feature
+            document.querySelectorAll(".progress-checkbox").forEach(checkbox => {
+                checkbox.addEventListener("change", function() {
+                    this.parentElement.style.opacity = this.checked ? "0.5" : "1";
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>
